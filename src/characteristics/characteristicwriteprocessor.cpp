@@ -131,6 +131,10 @@ void CharacteristicWriteProcessor::changeSlope(int16_t iresistance, uint8_t crr,
 
     if (dt == BIKE) {
 
+        // A grade command means sim mode: an ERG target left over from an earlier
+        // workout must not keep overriding the grade-based resistance.
+        ((bike *)Bike)->clearRequestedPower();
+
         // if the bike doesn't have the inclination by hardware, i'm simulating inclination with the value received
         // from Zwift
         if (!((bike *)Bike)->inclinationAvailableByHardware()) {

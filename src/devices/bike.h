@@ -21,6 +21,7 @@ class bike : public bluetoothdevice {
     metric lastRequestedPelotonResistance();
     metric lastRequestedCadence();
     metric lastRequestedPower();
+    void clearRequestedPower();
     metric currentResistance() override;
     uint8_t fanSpeed() override;
     double currentCrankRevolutions() override;

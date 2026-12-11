@@ -335,6 +335,15 @@ metric bike::lastRequestedResistance() { return RequestedResistance; }
 metric bike::lastRequestedPelotonResistance() { return RequestedPelotonResistance; }
 metric bike::lastRequestedCadence() { return RequestedCadence; }
 metric bike::lastRequestedPower() { return RequestedPower; }
+// Called when the app switches to grade/sim mode: drop the old ERG target so
+// bikes with continuous ERG stop steering resistance to a stale wattage.
+void bike::clearRequestedPower() {
+    if (RequestedPower.value() > 0) {
+        qDebug() << QStringLiteral("clearing stale ERG power target") << RequestedPower.value();
+    }
+    RequestedPower.setValue(0, false);
+    requestPower = -1;
+}
 metric bike::currentResistance() { return Resistance; }
 uint8_t bike::fanSpeed() { return FanSpeed; }
 bool bike::connected() { return false; }
